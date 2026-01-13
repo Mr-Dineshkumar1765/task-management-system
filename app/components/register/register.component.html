@@ -1,0 +1,126 @@
+<div class="container">
+  <div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-lg">
+        <div class="card-header bg-success text-white text-center">
+          <h3 class="mb-0">Create Account</h3>
+          <p class="mb-0 small">Register for Task Management</p>
+        </div>
+        <div class="card-body p-4">
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="firstName" class="form-label">First Name</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="firstName"
+                  formControlName="firstName" 
+                  placeholder="Enter first name"
+                  [class.is-invalid]="f['firstName'].touched && f['firstName'].invalid">
+                <div class="invalid-feedback" *ngIf="f['firstName'].touched && f['firstName'].invalid">
+                  <span *ngIf="f['firstName'].errors?.['required']">First name is required</span>
+                  <span *ngIf="f['firstName'].errors?.['minlength']">Minimum 2 characters required</span>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="lastName" class="form-label">Last Name</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="lastName"
+                  formControlName="lastName" 
+                  placeholder="Enter last name"
+                  [class.is-invalid]="f['lastName'].touched && f['lastName'].invalid">
+                <div class="invalid-feedback" *ngIf="f['lastName'].touched && f['lastName'].invalid">
+                  <span *ngIf="f['lastName'].errors?.['required']">Last name is required</span>
+                  <span *ngIf="f['lastName'].errors?.['minlength']">Minimum 2 characters required</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email"
+                formControlName="email" 
+                placeholder="Enter email"
+                [class.is-invalid]="f['email'].touched && f['email'].invalid">
+              <div class="invalid-feedback" *ngIf="f['email'].touched && f['email'].invalid">
+                <span *ngIf="f['email'].errors?.['required']">Email is required</span>
+                <span *ngIf="f['email'].errors?.['email']">Invalid email format</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="username"
+                formControlName="username" 
+                placeholder="Enter username"
+                [class.is-invalid]="f['username'].touched && f['username'].invalid">
+              <div class="invalid-feedback" *ngIf="f['username'].touched && f['username'].invalid">
+                <span *ngIf="f['username'].errors?.['required']">Username is required</span>
+                <span *ngIf="f['username'].errors?.['minlength']">Minimum 3 characters required</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password"
+                formControlName="password" 
+                placeholder="Enter password"
+                [class.is-invalid]="f['password'].touched && f['password'].invalid">
+              <div class="invalid-feedback" *ngIf="f['password'].touched && f['password'].invalid">
+                <span *ngIf="f['password'].errors?.['required']">Password is required</span>
+                <span *ngIf="f['password'].errors?.['minlength']">Minimum 6 characters required</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="confirmPassword"
+                formControlName="confirmPassword" 
+                placeholder="Confirm password"
+                [class.is-invalid]="f['confirmPassword'].touched && (f['confirmPassword'].invalid || registerForm.errors?.['passwordMismatch'])">
+              <div class="invalid-feedback" *ngIf="f['confirmPassword'].touched && (f['confirmPassword'].invalid || registerForm.errors?.['passwordMismatch'])">
+                <span *ngIf="f['confirmPassword'].errors?.['required']">Please confirm your password</span>
+                <span *ngIf="registerForm.errors?.['passwordMismatch']">Passwords do not match</span>
+              </div>
+            </div>
+
+            <div class="alert alert-danger" *ngIf="errorMessage">
+              {{ errorMessage }}
+            </div>
+
+            <div class="alert alert-success" *ngIf="successMessage">
+              {{ successMessage }}
+            </div>
+
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn btn-success btn-lg">
+                Register
+              </button>
+            </div>
+
+            <div class="text-center">
+              <p class="mb-0">Already have an account? <a routerLink="/login">Login here</a></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

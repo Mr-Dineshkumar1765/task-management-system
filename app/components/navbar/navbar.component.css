@@ -1,0 +1,11 @@
+/* Navbar custom styles */
+.navbar {
+	box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+.navbar-brand {
+	font-weight: 700;
+	letter-spacing: 0.2px;
+}
+.nav-link.active {
+	font-weight: 600;
+}

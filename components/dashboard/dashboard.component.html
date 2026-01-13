@@ -1,0 +1,81 @@
+<div class="container-fluid py-4">
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <h2>Dashboard</h2>
+    </div>
+    <div class="col-md-6 text-end">
+      <a routerLink="/tasks" class="btn btn-primary">Manage Tasks</a>
+    </div>
+  </div>
+  
+  <!-- Overall Task Count -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card total-tasks-card text-white" style="background-color:#91ee91;color:#000!important;">
+        <div class="card-body">
+          <h3 class="card-title">Total Tasks</h3>
+          <h1 class="display-4">{{ totalTasks }}</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Count by Category -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h4 class="mb-3">Tasks by Category</h4>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card border-danger">
+        <div class="card-body">
+          <h5 class="card-title text-danger">High Priority</h5>
+          <h2 class="display-5">{{ highTasks }}</h2>
+          <p class="text-muted mb-0">tasks</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card border-warning">
+        <div class="card-body">
+          <h5 class="card-title text-warning">Medium Priority</h5>
+          <h2 class="display-5">{{ mediumTasks }}</h2>
+          <p class="text-muted mb-0">tasks</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card border-success">
+        <div class="card-body">
+          <h5 class="card-title text-success">Low Priority</h5>
+          <h2 class="display-5">{{ lowTasks }}</h2>
+          <p class="text-muted mb-0">tasks</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Count by Type -->
+  <div class="row">
+    <div class="col-12">
+      <h4 class="mb-3">Tasks by Type</h4>
+    </div>
+    <div class="col-md-6 mb-3">
+      <div class="card border-info">
+        <div class="card-body">
+          <h5 class="card-title text-info">Front End</h5>
+          <h2 class="display-5">{{ frontEndTasks }}</h2>
+          <p class="text-muted mb-0">tasks</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-3">
+      <div class="card border-secondary">
+        <div class="card-body">
+          <h5 class="card-title text-secondary">Back End</h5>
+          <h2 class="display-5">{{ backEndTasks }}</h2>
+          <p class="text-muted mb-0">tasks</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

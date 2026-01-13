@@ -1,0 +1,6 @@
+.task-form {
+	padding: 0.75rem;
+}
+.task-form .form-group { margin-bottom: 1rem; }
+.task-form .form-actions { display:flex; gap:0.5rem; justify-content:flex-end; }
+.task-form .form-label { font-weight: 600; }

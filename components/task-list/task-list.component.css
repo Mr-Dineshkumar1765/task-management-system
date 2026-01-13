@@ -1,0 +1,5 @@
+.task-list {
+	padding: 0.75rem;
+}
+.task-list .table-actions { display:flex; gap:0.5rem; }
+.task-list .empty { color: rgba(0,0,0,0.45); text-align:center; padding:2rem 0; }

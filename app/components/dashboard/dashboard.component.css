@@ -1,0 +1,68 @@
+
+.dashboard {
+  padding: 1rem 0;
+}
+
+/* Total Tasks card: uses CSS variable --total-card-bg for easy overrides */
+.dashboard .total-tasks-card {
+  border: none;
+  overflow: hidden;
+  background: var(--total-card-bg, #91ee91); /* default light green (#91ee91) */
+  background-color: var(--total-card-bg, #91ee91) !important;
+  background-image: none !important;
+  color: var(--total-card-color, #000) !important; /* force readable text color */
+}
+.dashboard .total-tasks-card .card-body {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dashboard .total-tasks-card .card-title {
+  margin: 0;
+  font-weight: 600;
+  opacity: 0.95;
+  color: inherit;
+}
+
+.dashboard .total-tasks-card .display-4 {
+  font-size: 3.25rem;
+  line-height: 1;
+  margin: 0;
+  color: inherit;
+}
+
+/* Category / Type cards */
+.dashboard .card {
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.dashboard .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+.dashboard .card .card-body h5 {
+  margin-bottom: .5rem;
+  font-weight: 600;
+}
+.dashboard .card .display-5 {
+  font-size: 1.6rem;
+  margin: .25rem 0 .5rem;
+}
+
+/* Accent left border for visual grouping */
+.card.border-danger { border-left: .35rem solid #dc3545; }
+.card.border-warning { border-left: .35rem solid #ffc107; }
+.card.border-success { border-left: .35rem solid #198754; }
+.card.border-info { border-left: .35rem solid #0dcaf0; }
+.card.border-secondary { border-left: .35rem solid #6c757d; }
+
+/* Responsive adjustments */
+@media (max-width: 575.98px) {
+  .dashboard .total-tasks-card .card-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+  }
+  .dashboard .total-tasks-card .display-4 { font-size: 2.25rem; }
+}
+

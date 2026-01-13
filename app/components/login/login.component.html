@@ -1,0 +1,57 @@
+<div class="container">
+  <div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-md-5 col-lg-4">
+      <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white text-center">
+          <h3 class="mb-0">Task Management</h3>
+          <p class="mb-0 small">Please login to continue</p>
+        </div>
+        <div class="card-body p-4">
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="username"
+                formControlName="username" 
+                placeholder="Enter username"
+                [class.is-invalid]="f['username'].touched && f['username'].invalid">
+              <div class="invalid-feedback" *ngIf="f['username'].touched && f['username'].invalid">
+                Username is required
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password"
+                formControlName="password" 
+                placeholder="Enter password"
+                [class.is-invalid]="f['password'].touched && f['password'].invalid">
+              <div class="invalid-feedback" *ngIf="f['password'].touched && f['password'].invalid">
+                Password is required
+              </div>
+            </div>
+
+            <div class="alert alert-danger" *ngIf="errorMessage">
+              {{ errorMessage }}
+            </div>
+
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn btn-primary btn-lg">
+                Login
+              </button>
+            </div>
+
+            <div class="text-center">
+              <p class="mb-0">Don't have an account? <a routerLink="/register">Register here</a></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

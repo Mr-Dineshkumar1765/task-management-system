@@ -1,0 +1,8 @@
+/* App level tweaks */
+app-root {
+	display: block;
+}
+
+.content {
+	padding: 1rem 0;
+}
